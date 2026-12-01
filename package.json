@@ -1,0 +1,16 @@
+{
+  "name": "breath-table-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline PWA for static apnea CO2 and O2 table training",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "tables": "node scripts/print-tables.js",
+    "icons": "node scripts/make-icons.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
