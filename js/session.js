@@ -78,7 +78,7 @@ function open({ type, table, pb, segments, container, go }) {
   });
 
   handle(active.engine.start(Date.now()));
-  cues.start();
+  cues.start(type);
   active.timer = setInterval(update, TICK_MS);
   update();
 }

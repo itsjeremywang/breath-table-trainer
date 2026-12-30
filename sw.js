@@ -1,7 +1,7 @@
 // Offline support: the whole app is cached on install and served from the cache.
 // Bump VERSION whenever you deploy a change, or phones keep the old copy.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PREFIX = 'breath-table-trainer-';
 const CACHE = PREFIX + VERSION;
 

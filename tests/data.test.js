@@ -145,3 +145,11 @@ test('time formatting and month grid', () => {
   assert.equal(december[0], null);
   assert.equal(december[1].getDate(), 1);
 });
+
+test('older settings keep the same rests after the first-rest change', () => {
+  const old = { settings: { co2: { rounds: 8, holdPct: 50, restStart: 120, restStep: 15, minRest: 15 } } };
+  const once = sanitizeState(old);
+  assert.equal(once.settings.co2.restStart, 105);
+  assert.equal(sanitizeState(JSON.parse(JSON.stringify(once))).settings.co2.restStart, 105);
+  assert.equal(sanitizeState({}).settings.co2.restStart, 105);
+});

@@ -33,7 +33,7 @@ const inHold = (engine) => () => engine.segment.kind === 'hold';
 test('segments: rest then hold for each round, then a final recovery', () => {
   const segments = tableSegments(generateCO2Table(47));
   assert.equal(segments.length, 17);
-  assert.deepEqual(segments[0], { kind: 'rest', round: 1, duration: 120 });
+  assert.deepEqual(segments[0], { kind: 'rest', round: 1, duration: 15 });
   assert.deepEqual(segments[1], { kind: 'hold', round: 1, duration: 24 });
   assert.deepEqual(segments[16], { kind: 'recover', round: 8, duration: RECOVERY_SECONDS });
 });
@@ -58,8 +58,8 @@ test('a full session records every planned hold', () => {
 test('cues fire at the right moments', () => {
   const { engine, clock } = started(tableSegments(generateCO2Table(120)));
   const log = run(engine, clock, inHold(engine));
-  assert.equal(log.find((e) => e.type === 'prepare').at, 110_000);
-  assert.deepEqual(log.filter((e) => e.type === 'countdown').map((e) => e.at), [117_000, 118_000, 119_000]);
+  assert.equal(log.find((e) => e.type === 'prepare').at, 5_000);
+  assert.deepEqual(log.filter((e) => e.type === 'countdown').map((e) => e.at), [12_000, 13_000, 14_000]);
   const holdStart = clock.now;
   const hold = run(engine, clock, () => engine.segment.kind !== 'hold');
   assert.equal(hold.find((e) => e.type === 'halfway').at - holdStart, 30_000);
@@ -102,9 +102,10 @@ test('pausing during a hold ends it, so resuming cannot extend it', () => {
 
 test('pause freezes a rest; resuming near its end leaves 10 s to prepare', () => {
   const { engine, clock } = started(tableSegments(generateCO2Table(47)));
-  clock.now = 50_000;
+  run(engine, clock, () => engine.segment.round === 2);
+  clock.now += 35_000;
   engine.pause(clock.now);
-  clock.now = 500_000;
+  clock.now += 450_000;
   engine.resume(clock.now);
   assert.equal(engine.remaining(clock.now), 70);
 

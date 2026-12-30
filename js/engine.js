@@ -10,7 +10,7 @@ export const MAX_BREATHE_UP = 120;
 export const PREPARE_AT = 10;
 
 /**
- * Each round is "rest, then hold". The first rest is the guided breathe-up;
+ * Each round is "rest, then hold". The first rest is only a short get-ready countdown;
  * later rests start with the recovery breaths. A last recovery follows the final hold.
  */
 export function tableSegments(table) {

@@ -7,8 +7,14 @@
 export const DEFAULT_PB = 47;
 export const PB_LIMITS = Object.freeze({ min: 5, max: 900 });
 
+/**
+ * Seconds before the first hold of a table: one slow breath, then the last breath in.
+ * The user is expected to have settled their breathing before pressing Start.
+ */
+export const GET_READY = 15;
+
 export const DEFAULT_TABLE_SETTINGS = Object.freeze({
-  co2: Object.freeze({ rounds: 8, holdPct: 50, restStart: 120, restStep: 15, minRest: 15 }),
+  co2: Object.freeze({ rounds: 8, holdPct: 50, restStart: 105, restStep: 15, minRest: 15 }),
   o2: Object.freeze({ rounds: 8, rest: 120, startPct: 40, endPct: 80 }),
 });
 
@@ -68,14 +74,14 @@ function holdFor(pb, pct) {
   return Math.min(pb, Math.max(1, Math.round((pb * pct) / 100)));
 }
 
-/** CO2 table: the same hold every round, rest shrinking down to a floor. */
+/** CO2 table: the same hold every round. restStart follows hold 1, then shrinks to a floor. */
 export function generateCO2Table(pbSeconds, settings) {
   const pb = normalizePB(pbSeconds);
   const s = sanitizeTableSettings({ co2: settings }).co2;
   const hold = holdFor(pb, s.holdPct);
   const rounds = Array.from({ length: s.rounds }, (_, i) => ({
     round: i + 1,
-    rest: Math.max(s.minRest, s.restStart - s.restStep * i),
+    rest: i === 0 ? GET_READY : Math.max(s.minRest, s.restStart - s.restStep * (i - 1)),
     hold,
   }));
   return { type: 'co2', pb, rounds };
@@ -88,7 +94,7 @@ export function generateO2Table(pbSeconds, settings) {
   const rounds = Array.from({ length: s.rounds }, (_, i) => {
     const progress = s.rounds === 1 ? 0 : i / (s.rounds - 1);
     const pct = s.startPct + (s.endPct - s.startPct) * progress;
-    return { round: i + 1, rest: s.rest, hold: holdFor(pb, pct) };
+    return { round: i + 1, rest: i === 0 ? GET_READY : s.rest, hold: holdFor(pb, pct) };
   });
   return { type: 'o2', pb, rounds };
 }

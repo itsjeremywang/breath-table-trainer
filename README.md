@@ -108,13 +108,15 @@ All times come from your PB, in whole seconds.
 |---|---|---|
 | Rounds | 8 | 8 |
 | Hold | 50% of PB, every round | evenly from 40% to 80% of PB |
-| Rest before each hold | 2:00, dropping 0:15 per round, minimum 0:15 | 2:00 every round |
+| Before the first hold | 0:15 countdown | 0:15 countdown |
+| Rest between holds | 1:45, dropping 0:15 per round, minimum 0:15 | 2:00 every round |
 
 - Percentages are rounded to the nearest second (50% of 0:47 = 23.5 s → 0:24).
 - A table hold can never be longer than the PB, whatever is typed into settings or
   imported from a file. Only the max test is open-ended.
-- Each round is rest, then hold. The first rest is the guided breathe-up (4 s in,
-  8 s out), so shortening the first rest also shortens the breathe-up.
+- Tables start with a 15-second countdown, not a breathe-up: settle your breathing
+  before you press Start. The max test keeps its 2-minute guided breathe-up (4 s in,
+  8 s out).
 - After each hold there are 3 recovery breaths (quick inhale, brief hold, exhale),
   13.5 s in total, counted as part of the next rest.
 

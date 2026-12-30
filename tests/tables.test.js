@@ -13,9 +13,9 @@ import {
 
 const holds = (t) => t.rounds.map((r) => r.hold);
 const rests = (t) => t.rounds.map((r) => r.rest);
-const STANDARD_RESTS = [120, 105, 90, 75, 60, 45, 30, 15];
+const STANDARD_RESTS = [15, 105, 90, 75, 60, 45, 30, 15];
 
-test('CO2 table for PB 0:47: 8 equal holds at 50%, rest 2:00 down to 0:15', () => {
+test('CO2 table for PB 0:47: 8 equal holds at 50%, 0:15 start, then rest 1:45 down to 0:15', () => {
   const t = generateCO2Table(47);
   assert.deepEqual(holds(t), Array(8).fill(24)); // 23.5 rounds to 24
   assert.deepEqual(rests(t), STANDARD_RESTS);
@@ -31,29 +31,29 @@ test('CO2 table for PB 2:00', () => {
 test('O2 table for PB 0:47: rest fixed at 2:00, holds 40% to 80%', () => {
   const t = generateO2Table(47);
   assert.deepEqual(holds(t), [19, 21, 24, 27, 30, 32, 35, 38]);
-  assert.deepEqual(rests(t), Array(8).fill(120));
+  assert.deepEqual(rests(t), [15, ...Array(7).fill(120)]);
 });
 
 test('O2 table for PB 2:00', () => {
   const t = generateO2Table(120);
   assert.deepEqual(holds(t), [48, 55, 62, 69, 75, 82, 89, 96]);
-  assert.deepEqual(rests(t), Array(8).fill(120));
+  assert.deepEqual(rests(t), [15, ...Array(7).fill(120)]);
 });
 
 test('CO2 rest never drops below the minimum', () => {
   const t = generateCO2Table(120, { ...DEFAULTS.co2, rounds: 12 });
   assert.deepEqual(rests(t), [...STANDARD_RESTS, 15, 15, 15, 15]);
   const floor30 = generateCO2Table(120, { ...DEFAULTS.co2, minRest: 30 });
-  assert.equal(Math.min(...rests(floor30)), 30);
+  assert.equal(Math.min(...rests(floor30).slice(1)), 30);
 });
 
 test('custom settings are applied', () => {
   const co2 = generateCO2Table(100, { rounds: 4, holdPct: 60, restStart: 90, restStep: 20, minRest: 40 });
   assert.deepEqual(holds(co2), [60, 60, 60, 60]);
-  assert.deepEqual(rests(co2), [90, 70, 50, 40]);
+  assert.deepEqual(rests(co2), [15, 90, 70, 50]);
   const o2 = generateO2Table(100, { rounds: 3, rest: 60, startPct: 50, endPct: 70 });
   assert.deepEqual(holds(o2), [50, 60, 70]);
-  assert.deepEqual(rests(o2), [60, 60, 60]);
+  assert.deepEqual(rests(o2), [15, 60, 60]);
 });
 
 test('a single-round O2 table uses the start percentage', () => {
@@ -118,5 +118,5 @@ test('generateTable picks the type and tableTotals adds it up', () => {
   assert.equal(generateTable('co2', 47, settings).type, 'co2');
   assert.equal(generateTable('o2', 47, settings).type, 'o2');
   assert.throws(() => generateTable('max', 47, settings));
-  assert.deepEqual(tableTotals(generateTable('co2', 47, settings)), { hold: 192, rest: 540, total: 732 });
+  assert.deepEqual(tableTotals(generateTable('co2', 47, settings)), { hold: 192, rest: 435, total: 627 });
 });

@@ -51,8 +51,8 @@ function vibrate(pattern) {
 }
 
 export const cues = {
-  start() {
-    speak('Breathe up. Slow and relaxed.');
+  start(type) {
+    speak(type === 'max' ? 'Breathe up. Slow and relaxed.' : 'Get ready.');
     tone(440, 0.3);
     vibrate(80);
   },

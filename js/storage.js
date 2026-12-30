@@ -15,7 +15,7 @@ export const EXPORT_APP_ID = 'breath-table-trainer';
 export const DEFAULT_CUES = Object.freeze({ voice: true, sound: true, vibration: true });
 
 export function defaultSettings() {
-  return { ...sanitizeTableSettings(DEFAULT_TABLE_SETTINGS), ...DEFAULT_CUES };
+  return { ...sanitizeTableSettings(DEFAULT_TABLE_SETTINGS), ...DEFAULT_CUES, restAfterHold: true };
 }
 
 export function defaultState() {
@@ -41,8 +41,20 @@ const validPB = (value) =>
 const seconds = (value, max = 3600) =>
   Number.isFinite(value) && value >= 0 && value <= max ? value : null;
 
-function sanitizeSettings(raw) {
-  const out = { ...sanitizeTableSettings(raw), ...DEFAULT_CUES };
+/**
+ * Up to v1 the CO2 "first rest" came before hold 1. It now comes after it, so older
+ * settings move down one step, which keeps every later rest exactly as it was.
+ */
+function upgradeSettings(raw) {
+  const co2 = raw?.co2;
+  if (!co2 || raw.restAfterHold === true || !Number.isFinite(co2.restStart)) return raw;
+  const { restStart, restStep } = sanitizeTableSettings(raw).co2;
+  return { ...raw, co2: { ...co2, restStart: restStart - restStep } };
+}
+
+function sanitizeSettings(saved) {
+  const raw = upgradeSettings(saved);
+  const out = { ...sanitizeTableSettings(raw), ...DEFAULT_CUES, restAfterHold: true };
   for (const key of Object.keys(DEFAULT_CUES)) {
     if (typeof raw?.[key] === 'boolean') out[key] = raw[key];
   }

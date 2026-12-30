@@ -227,7 +227,8 @@ function renderPreview(type) {
       </tbody>
     </table>
     <p class="muted">Total ${formatTime(totals.total)}, of which ${formatTime(totals.hold)} holding.
-      The first breathe period is your guided breathe-up.</p>
+      Breathe calmly for a couple of minutes before you start: round 1 begins after a short
+      countdown.</p>
     <p class="warn">Sit or lie down on dry land. Do not hyperventilate.</p>
     <button class="btn primary start" id="start">Start session</button>
     <a class="btn secondary" href="#settings">Edit table settings</a>`;

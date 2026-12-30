@@ -11,7 +11,7 @@ const FIELDS = {
   co2: [
     { key: 'rounds', label: 'Rounds', step: 1 },
     { key: 'holdPct', label: 'Hold (% of PB)', step: 5 },
-    { key: 'restStart', label: 'First rest', step: 5, time: true },
+    { key: 'restStart', label: 'Rest after first hold', step: 5, time: true },
     { key: 'restStep', label: 'Rest drops by', step: 5, time: true },
     { key: 'minRest', label: 'Minimum rest', step: 5, time: true },
   ],
